@@ -43,7 +43,6 @@ namespace loos {
   void PSF::read(std::istream& is) {
     std::string input;
 
-    std::cerr << "Reading PSF file" << std::endl;
     // first line is the PSF header
     if (!getline(is, input))
       throw(FileReadError(_filename, "Failed reading first line of psf"));
