@@ -475,16 +475,31 @@ int main(int argc, char *argv[])
     if ( full_recenter )
         {
         center = selectAtoms(system, center_selection);
-        }
+        if (center.size() == 0) 
+            {
+            cout << "Selection string for centering selected 0 atoms... exiting" << endl;
+            exit(-1);
+            }
+        }   
     else
         {
         if ( xy_recenter )
             {
             xy_center = selectAtoms(system, xy_center_selection);
+            if (xy_center.size() == 0) 
+                {
+                cout << "Selection string for xy centering selected 0 atoms... exiting" << endl;
+                exit(-1);
+                }
             }
         if ( z_recenter )
             {
             z_center = selectAtoms(system, z_center_selection);
+            if (z_center.size() == 0) 
+                {
+                cout << "Selection string for z centering selected 0 atoms... exiting" << endl;
+                exit(-1);
+                }
             }
         }
 
@@ -501,20 +516,35 @@ int main(int argc, char *argv[])
         }
 
     if (post_recenter)
-      {
-      post_center = selectAtoms(system, postcenter_selection);
-      }
+        {
+        post_center = selectAtoms(system, postcenter_selection);
+        if (post_center.size() == 0) 
+            {
+            cout << "Selection string for post-centering selected 0 atoms... exiting" << endl;
+            exit(-1);
+            }
+        }
     else
-      {
-      if ( xy_post_recenter )
         {
-        xy_post_center = selectAtoms(system, postcenter_xy_selection);
+        if ( xy_post_recenter )
+            {
+            xy_post_center = selectAtoms(system, postcenter_xy_selection);
+            if (xy_post_center.size() == 0) 
+                {
+                cout << "Selection string for xy post-centering selected 0 atoms... exiting" << endl;
+                exit(-1);
+                }
+            }
+        else if ( z_post_recenter )
+            {
+            z_post_center = selectAtoms(system, postcenter_z_selection);
+            if (z_post_center.size() == 0) 
+                {
+                cout << "Selection string for z post-centering selected 0 atoms... exiting" << endl;
+                exit(-1);
+                }
+            }
         }
-      else if ( z_post_recenter )
-        {
-        z_post_center = selectAtoms(system, postcenter_z_selection);
-        }
-      }
 
     uint original_num_frames = output->framesWritten();
     cout << "Target trajectory "
